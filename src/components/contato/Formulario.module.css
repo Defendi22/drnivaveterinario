@@ -1,0 +1,10 @@
+.trilho { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.3rem; border-radius: 1.75rem; background: var(--color-white); }
+.opcao {
+  display: flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.4rem 1.05rem;
+  border-radius: 99px; font-size: var(--text-nota); font-weight: 600; line-height: 1.2; white-space: nowrap; user-select: none;
+  transition: transform 200ms var(--ease-sai);
+}
+.opcao:not(:has(:checked)):hover { background: var(--color-surface); }
+.opcao:active { transform: scale(0.97); }
+.opcao:has(:checked) { background: var(--u); color: var(--u-ink); }
+.opcao:has(:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 2px; }

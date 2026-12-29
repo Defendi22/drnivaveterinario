@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Sistema visual v2: branco, respiro, uma família de letra e cor só em detalhes. */
+@theme {
+  --color-*: initial;
+  --color-ground: #ffffff;
+  --color-surface: #f3f6f8;
+  --color-ink: #14212a;
+  --color-muted: #55656f;
+  --color-white: #ffffff;
+  --color-cia: #51b5e0;
+  --color-gatos: #8736aa;
+  --color-fisio: #00798f;
+
+  --font-*: initial;
+  --font-sans: var(--fonte-texto), system-ui, sans-serif;
+  --font-titulo: var(--fonte-texto), system-ui, sans-serif;
+
+  /* Os cinco tamanhos do site. Não crie outros. */
+  --text-*: initial;
+  --text-display: clamp(2.6rem, 1.3rem + 4.7vw, 5.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.042em;
+  --text-titulo: clamp(1.95rem, 1.4rem + 2vw, 3.25rem);
+  --text-titulo--line-height: 1.08;
+  --text-titulo--letter-spacing: -0.035em;
+  --text-sub: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem);
+  --text-sub--line-height: 1.38;
+  --text-sub--letter-spacing: -0.017em;
+  --text-corpo: 1.0625rem;
+  --text-corpo--line-height: 1.6;
+  --text-nota: 0.9375rem;
+  --text-nota--line-height: 1.5;
+
+  --radius-foto: clamp(1rem, 0.7rem + 0.8vw, 1.5rem);
+  --ease-sai: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cor da unidade em vigor: bg-u, text-u-ink. Precisa ser inline para seguir data-unidade. */
+@theme inline {
+  --color-u: var(--u);
+  --color-u-ink: var(--u-ink);
+}
+
+:root, [data-unidade="cia"] { --u: #51b5e0; --u-ink: #14212a; }
+[data-unidade="gatos"] { --u: #8736aa; --u-ink: #ffffff; }
+[data-unidade="fisio"] { --u: #00798f; --u-ink: #ffffff; }
+
+@layer base {
+  html { background: var(--color-ground); color: var(--color-ink); scroll-padding: 6rem 0 7rem; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: var(--text-corpo); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-weight: 500; text-wrap: balance; }
+  h3 { font-weight: 600; }
+  p, li, dd { text-wrap: pretty; }
+  ::selection { background: var(--color-ink); color: var(--color-white); }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  .bg-ink :focus-visible { outline-color: var(--color-white); }
+  button, summary, label, select { cursor: pointer; }
+}
+
+@layer components {
+  /* Margem externa única do site. Nada sangra para fora dela. */
+  .margem { padding-inline: max(clamp(1.25rem, 4vw, 4rem), calc((100vw - 84rem) / 2)); }
+  /* Grade: 4 colunas no celular, 12 a partir de md */
+  .grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem); }
+  @media (width >= 48rem) { .grade { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+  .secao { padding-block: clamp(3.25rem, 6.5vw, 6.5rem); }
+  .medida { max-width: 58ch; }
+
+  .link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); }
+  .link:hover { text-decoration-color: currentColor; }
+
+  /* "&" em forma de gato, recolorível com color */
+  .e-gato {
+    display: inline-block; aspect-ratio: 925 / 1222; height: 1.16em; vertical-align: -0.17em; background: currentColor;
+    mask: url("/marca/e-gato.svg") center / contain no-repeat;
+  }
+
+  /* Entrada curta e discreta. Sem suporte, o conteúdo já está visível. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .sobe { animation: sobe linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+      .deriva { animation: deriva linear both; animation-timeline: view(); }
+    }
+  }
+}
+
+/* Só desloca: o texto fica legível em qualquer ponto da rolagem, na impressão e em capturas. */
+@keyframes sobe { from { transform: translateY(20px); } }
+@keyframes deriva { from { transform: scale(1.06); } to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}
