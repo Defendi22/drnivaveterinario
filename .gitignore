@@ -43,3 +43,6 @@ next-env.d.ts
 
 # notas internas da clínica (este repositório é público)
 PENDENCIAS.md
+
+# geradas por scripts/fotos.mjs
+/public/leves/

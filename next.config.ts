@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
-import { redirecionamentos } from "./src/data/redirecionamentos";
 
+/** Site 100% estático: `npm run build` grava tudo em `out/`. Redirecionamentos e cabeçalhos ficam em `render.yaml`. */
 const nextConfig: NextConfig = {
-  images: { formats: ["image/avif", "image/webp"], qualities: [75], minimumCacheTTL: 2678400 },
-  redirects: () => redirecionamentos,
-  poweredByHeader: false,
+  output: "export",
+  // As larguras têm de ser as mesmas de `scripts/fotos.mjs`, que gera os arquivos.
+  images: { loader: "custom", loaderFile: "./src/lib/imagem.ts", imageSizes: [96, 192, 384], deviceSizes: [640, 828, 1080, 1600] },
   devIndicators: false,
   turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } } },
 };

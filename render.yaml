@@ -1,0 +1,238 @@
+# Gerado por `npm run render`. Não edite à mão.
+services:
+  - type: web
+    name: drnivaveterinario
+    runtime: static
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: ./out
+    envVars:
+      - key: NODE_VERSION
+        value: 24.16.0
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+    headers:
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /leves/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    # Endereços do site antigo, com e sem barra no fim (301)
+    routes:
+      - type: redirect
+        source: /nivaitu
+        destination: /unidades/cia
+      - type: redirect
+        source: /nivaitu/
+        destination: /unidades/cia
+      - type: redirect
+        source: /dr-gatos
+        destination: /unidades/gatos
+      - type: redirect
+        source: /dr-gatos/
+        destination: /unidades/gatos
+      - type: redirect
+        source: /dr-niva-fisio
+        destination: /unidades/fisio
+      - type: redirect
+        source: /dr-niva-fisio/
+        destination: /unidades/fisio
+      - type: redirect
+        source: /vets
+        destination: /equipe
+      - type: redirect
+        source: /vets/
+        destination: /equipe
+      - type: redirect
+        source: /dr-niva-saude
+        destination: /saude-preventiva
+      - type: redirect
+        source: /dr-niva-saude/
+        destination: /saude-preventiva
+      - type: redirect
+        source: /imunizacao
+        destination: /saude-preventiva
+      - type: redirect
+        source: /imunizacao/
+        destination: /saude-preventiva
+      - type: redirect
+        source: /opine
+        destination: /avaliacoes
+      - type: redirect
+        source: /opine/
+        destination: /avaliacoes
+      - type: redirect
+        source: /politica-de-privacidade
+        destination: /privacidade
+      - type: redirect
+        source: /politica-de-privacidade/
+        destination: /privacidade
+      - type: redirect
+        source: /politica-de-cookies
+        destination: /cookies
+      - type: redirect
+        source: /politica-de-cookies/
+        destination: /cookies
+      - type: redirect
+        source: /codigo-de-etica
+        destination: /etica
+      - type: redirect
+        source: /codigo-de-etica/
+        destination: /etica
+      - type: redirect
+        source: /politica-antiassedio
+        destination: /etica
+      - type: redirect
+        source: /politica-antiassedio/
+        destination: /etica
+      - type: redirect
+        source: /politica-antidiscriminacao
+        destination: /etica
+      - type: redirect
+        source: /politica-antidiscriminacao/
+        destination: /etica
+      - type: redirect
+        source: /clinicocirurgico
+        destination: /especialidades/clinica-e-cirurgia
+      - type: redirect
+        source: /clinicocirurgico/
+        destination: /especialidades/clinica-e-cirurgia
+      - type: redirect
+        source: /ortopedia
+        destination: /especialidades/ortopedia
+      - type: redirect
+        source: /ortopedia/
+        destination: /especialidades/ortopedia
+      - type: redirect
+        source: /bypass
+        destination: /especialidades/bypass-ureteral
+      - type: redirect
+        source: /bypass/
+        destination: /especialidades/bypass-ureteral
+      - type: redirect
+        source: /odontologia
+        destination: /especialidades/odontologia
+      - type: redirect
+        source: /odontologia/
+        destination: /especialidades/odontologia
+      - type: redirect
+        source: /oftalmologia
+        destination: /especialidades/oftalmologia
+      - type: redirect
+        source: /oftalmologia/
+        destination: /especialidades/oftalmologia
+      - type: redirect
+        source: /catarata
+        destination: /especialidades/cirurgia-de-catarata
+      - type: redirect
+        source: /catarata/
+        destination: /especialidades/cirurgia-de-catarata
+      - type: redirect
+        source: /cardio
+        destination: /especialidades/cardiologia
+      - type: redirect
+        source: /cardio/
+        destination: /especialidades/cardiologia
+      - type: redirect
+        source: /dermatologia
+        destination: /especialidades/dermatologia
+      - type: redirect
+        source: /dermatologia/
+        destination: /especialidades/dermatologia
+      - type: redirect
+        source: /endocrinologia
+        destination: /especialidades/endocrinologia
+      - type: redirect
+        source: /endocrinologia/
+        destination: /especialidades/endocrinologia
+      - type: redirect
+        source: /neurologia
+        destination: /especialidades/neurologia
+      - type: redirect
+        source: /neurologia/
+        destination: /especialidades/neurologia
+      - type: redirect
+        source: /oncologia
+        destination: /especialidades/oncologia
+      - type: redirect
+        source: /oncologia/
+        destination: /especialidades/oncologia
+      - type: redirect
+        source: /nutrologia
+        destination: /especialidades/nutrologia
+      - type: redirect
+        source: /nutrologia/
+        destination: /especialidades/nutrologia
+      - type: redirect
+        source: /exoticosilvestre
+        destination: /especialidades/exoticos-e-silvestres
+      - type: redirect
+        source: /exoticosilvestre/
+        destination: /especialidades/exoticos-e-silvestres
+      - type: redirect
+        source: /exames-laboratoriais
+        destination: /especialidades/exames-laboratoriais
+      - type: redirect
+        source: /exames-laboratoriais/
+        destination: /especialidades/exames-laboratoriais
+      - type: redirect
+        source: /diagimagem
+        destination: /especialidades/diagnostico-por-imagem
+      - type: redirect
+        source: /diagimagem/
+        destination: /especialidades/diagnostico-por-imagem
+      - type: redirect
+        source: /endoscopia
+        destination: /especialidades/endoscopia
+      - type: redirect
+        source: /endoscopia/
+        destination: /especialidades/endoscopia
+      - type: redirect
+        source: /vacinas
+        destination: /especialidades/vacinas
+      - type: redirect
+        source: /vacinas/
+        destination: /especialidades/vacinas
+      - type: redirect
+        source: /microchipagem
+        destination: /especialidades/microchipagem
+      - type: redirect
+        source: /microchipagem/
+        destination: /especialidades/microchipagem
+      - type: redirect
+        source: /fisioterapia-e-acupuntura
+        destination: /especialidades/fisioterapia-e-acupuntura
+      - type: redirect
+        source: /fisioterapia-e-acupuntura/
+        destination: /especialidades/fisioterapia-e-acupuntura
+      - type: redirect
+        source: /ozonioterapia-e-laserterapia
+        destination: /especialidades/ozonioterapia-e-laserterapia
+      - type: redirect
+        source: /ozonioterapia-e-laserterapia/
+        destination: /especialidades/ozonioterapia-e-laserterapia
+      - type: redirect
+        source: /homeopatia
+        destination: /especialidades/homeopatia
+      - type: redirect
+        source: /homeopatia/
+        destination: /especialidades/homeopatia
+      - type: redirect
+        source: /medicina-canabinoide
+        destination: /especialidades/medicina-canabinoide
+      - type: redirect
+        source: /medicina-canabinoide/
+        destination: /especialidades/medicina-canabinoide
+      - type: redirect
+        source: /terapia-com-celulas-tronco
+        destination: /especialidades/celulas-tronco
+      - type: redirect
+        source: /terapia-com-celulas-tronco/
+        destination: /especialidades/celulas-tronco

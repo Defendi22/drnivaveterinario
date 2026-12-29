@@ -8,6 +8,8 @@ const paginas = [
   "/saude-preventiva", "/cursos", "/avaliacoes", "/contato", "/privacidade", "/cookies", "/etica",
 ];
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return paginas.map((p) => ({ url: `${clinica.site}${p}` }));
 }

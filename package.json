@@ -3,10 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "fotos": "node scripts/fotos.mjs",
+    "predev": "npm run fotos",
     "dev": "next dev",
+    "prebuild": "npm run fotos && npm run render",
     "build": "next build",
-    "start": "next start",
+    "postbuild": "node scripts/exportar.mjs",
+    "start": "node scripts/servir.mjs",
     "lint": "eslint",
+    "render": "node scripts/render.mjs",
     "verificar": "node scripts/verificar.mjs"
   },
   "dependencies": {
@@ -21,6 +26,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

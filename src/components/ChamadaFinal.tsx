@@ -14,7 +14,7 @@ export function ChamadaFinal({ titulo, texto, unidade = "cia", mensagem }: { tit
           <h2 className="mt-6 text-titulo">{titulo}</h2>
           {texto && <p className="medida mt-4 text-muted">{texto}</p>}
         </div>
-        <div className="flex shrink-0 flex-col items-start gap-4">
+        <div className="flex shrink-0 flex-col items-start gap-4 md:max-w-60">
           <BotaoWhats unidade={unidade} mensagem={mensagem} />
           <a href={clinica.telefones[0].href} data-evento="telefone" className="link py-1">Ligar para {clinica.telefones[0].texto}</a>
           <Situacao className="text-nota text-muted" />

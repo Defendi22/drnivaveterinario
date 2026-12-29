@@ -2,6 +2,7 @@
 // Uso: npm run verificar                       (http://localhost:3100)
 //      npm run verificar -- https://endereco   (qualquer outra cópia do site)
 import { readFile } from "node:fs/promises";
+import { enderecosAntigos } from "./enderecos-antigos.mjs";
 
 const base = (process.argv[2] ?? "http://localhost:3100").replace(/\/$/, "");
 const raiz = new URL("../", import.meta.url);
@@ -71,14 +72,6 @@ async function enderecosDoSitemap() {
   return [...new Set(locs.map((l) => new URL(l).pathname))];
 }
 
-async function redirecionamentos() {
-  const ler = (f) => readFile(new URL(f, raiz), "utf8");
-  const paginas = [...(await ler("src/data/redirecionamentos.ts")).matchAll(/"(\/[^"]+)":\s*"(\/[^"]+)"/g)].map((m) => [m[1], m[2]]);
-  const esp = [...(await ler("src/data/especialidades.ts")).matchAll(/slug:\s*"([^"]+)",\s*antigo:\s*"([^"]+)"/g)].map((m) => [m[2], `/especialidades/${m[1]}`]);
-  if (paginas.length < 12 || esp.length < 23) falha("Redirecionamento", `lista incompleta: ${paginas.length} páginas e ${esp.length} especialidades (o mínimo é 12 e 23)`);
-  return [...paginas, ...esp];
-}
-
 // 1. Impeditivo legal
 const dadosClinica = (await readFile(new URL("src/data/clinica.ts", raiz), "utf8")).replace(/\/\*[\s\S]*?\*\/|(?<!:)\/\/.*$/gm, "");
 const rt = dadosClinica.match(/responsavelTecnico:\s*\{\s*nome:\s*"([^"]+)",\s*crmv:\s*"([^"]+)"/);
@@ -134,7 +127,7 @@ for (const [link, onde] of links) {
 }
 
 // 4. Endereços do site antigo
-const antigos = await redirecionamentos();
+const antigos = await enderecosAntigos();
 await emLotes(antigos, async ([de, para]) => {
   const r = await pedir(base + de);
   const local = r.headers.get("location");
@@ -147,7 +140,7 @@ await emLotes(antigos, async ([de, para]) => {
 });
 await emLotes(REMOVIDAS.flatMap((p) => [p, `${p}/`]), async (p) => {
   const r = await pedir(base + p, { redirect: "follow" });
-  if (r.status !== 410) falha("Página removida", `${p}: esperado 410, veio ${r.status}`);
+  if (r.status !== 404) falha("Página removida", `${p}: esperado 404, veio ${r.status}`);
   await r.body?.cancel();
 });
 
